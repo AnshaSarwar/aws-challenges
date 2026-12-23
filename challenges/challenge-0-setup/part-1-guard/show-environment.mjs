@@ -8,7 +8,16 @@ export const title = 'Challenge 0, part 1: the guard and the safe environment';
 // STEP 2: compare each required variable with the value the course expects.
 export function checkList(env = process.env) {
   // YOUR TURN start
-  // HINT: REQUIRED is a list of { name, expected, why }. Return one row per item:
+    return REQUIRED.map(({ name, expected, why }) => {
+    const value = env[name];
+    return {
+      variable: name,
+      expected,
+      actual: value ?? '(not set)',
+      ok: value === expected,
+      why,
+    };
+  });// HINT: REQUIRED is a list of { name, expected, why }. Return one row per item:
   // HINT: { variable, expected, actual, ok, why }. Use '(not set)' as actual when the variable is missing.
   // YOUR TURN end
 }

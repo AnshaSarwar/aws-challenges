@@ -15,6 +15,12 @@ export const SAFE_ENV = {
 
 // STEP 2: write the unsafe setups. Each one changes a single thing and must be refused for its own reason.
 export const scenarios = [
+  { name: 'Remote AWS address', env: { AWS_ENDPOINT_URL: 'https://sts.amazonaws.com' } },
+  { name: 'Remote S3 address', env: { AWS_ENDPOINT_URL_S3: 'https://s3.amazonaws.com' } },
+  { name: 'Ignore the emulator address', env: { AWS_IGNORE_CONFIGURED_ENDPOINT_URLS: 'true' } },
+  { name: 'Key that looks real', env: { AWS_ACCESS_KEY_ID: 'AKIAIOSFODNN7EXAMPLE' } },
+  { name: 'Session token is set', env: { AWS_SESSION_TOKEN: 'fake-token' } },
+  { name: 'AWS profile is set', env: { AWS_PROFILE: 'work' } },
   // YOUR TURN start
   // HINT: { name: 'text for people', env: { VARIABLE: 'value' } }. Cover six different rules:
   // HINT: a remote AWS_ENDPOINT_URL, a remote AWS_ENDPOINT_URL_S3, AWS_IGNORE_CONFIGURED_ENDPOINT_URLS,
